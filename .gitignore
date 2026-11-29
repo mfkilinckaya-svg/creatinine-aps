@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Data never enters this repository.
+#
+# MIMIC-IV and HiRID are credentialed PhysioNet datasets: their files, and any
+# patient-level table derived from them, must stay on the analyst's own
+# machine. KNHANES and NHANES extracts are covered by their own terms of use.
+# Only aggregate results (the tables and figures a run produces) may be shared,
+# and those are published with the manuscript, not committed here.
+# ---------------------------------------------------------------------------
+*.csv
+*.tsv
+*.sas7bdat
+*.XPT
+*.xpt
+*.zip
+*.gz
+*.parquet
+
+# the one data file that belongs in the repository: published method
+# performance (bias and CV by concentration), no patient data
+!data/creatinine_bias_cv_scenarios.csv
+
+# raw data folders
+nhanes/
+knhanes/
+mimic*/
+hirid*/
+kn/
+
+# run output
+sonuc_*/
+results*/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
