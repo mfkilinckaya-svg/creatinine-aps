@@ -12,8 +12,9 @@ import pandas as pd
 
 # NHANES file triplets (download the .XPT files from https://wwwn.cdc.gov/nchs/nhanes/).
 # Creatinine: LBXSCR (mg/dL). The 2001-2002 and 2003-2004 cycles store it in L40_B / L40_C.
-# Selvin et al. (AJKD 2007): no recalibration needed from 2001-2002 onwards;
-# NHANES III and 1999-2000 must not be used without correction.
+# Use released NHANES values: the 2007 values already incorporate the published
+# standardisation adjustment; later procedures include a change to enzymatic
+# measurement in 2017-2020. See cycle laboratory documentation and supplement.
 NHANES_CYCLES = {
     "2001-2002": ("DEMO_B.XPT", "L40_B.XPT", "BMX_B.XPT"),
     "2003-2004": ("DEMO_C.XPT", "L40_C.XPT", "BMX_C.XPT"),
