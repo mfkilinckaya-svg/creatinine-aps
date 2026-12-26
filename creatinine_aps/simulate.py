@@ -164,8 +164,9 @@ def aps_from_curve(curve: np.ndarray, grid_pct: np.ndarray, target: float) -> fl
 
 def summarise_aps(curves: dict[str, np.ndarray], grid_pct: np.ndarray,
                   metric: str = "overall", targets: dict = AGREEMENT_TARGETS) -> pd.DataFrame:
-    """Mean APS over seeds, nonparametric 95% CI (2nd and 39th of 40 sorted values,
-    as in Cubukcu et al. CCLM 2026) and relative margin of error."""
+    """Mean APS over seeds and empirical Monte Carlo interval (2nd and 39th
+    of 40 ordered values). Legacy CSV fields ci_low/ci_high are interval bounds,
+    not a confidence interval for the mean or a patient-sampling interval."""
     rows = []
     for level, t in targets.items():
         vals = np.sort([aps_from_curve(c, grid_pct, t) for c in curves[metric]])
